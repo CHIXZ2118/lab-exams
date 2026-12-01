@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SmartPhone X</title>
+<style>
+body { margin:0; font-family:Arial; text-align:center; }
+header, footer { background:#333; color:white; padding:15px; }
+nav a { color:white; margin:10px; text-decoration:none; }
+.hero { padding:50px 20px; background:lightblue; }
+button { padding:12px 20px; background:blue; color:white; border:0; }
+.features { padding:30px 20px; }
+.cards { display:grid; grid-template-columns:1fr; gap:20px; }
+.card { padding:20px; background:#f2f2f2; }
+@media(min-width:600px) { .cards { grid-template-columns:1fr 1fr; } }
+@media(min-width:900px) { .cards { grid-template-columns:1fr 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+<h2>SmartPhone X</h2>
+<nav>
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>SmartPhone X</h1>
+<p>Powerful smartphone with great camera and battery.</p>
+<button onclick="alert('Thank you for buying!')">Buy Now</button>
+</section>
+
+<section class="features" id="features">
+<h2>Features</h2>
+<div class="cards">
+<div class="card"><h3> Camera</h3><p>Beautiful photos.</p></div>
+<div class="card"><h3> Battery</h3><p>All-day usage.</p></div>
+<div class="card"><h3> Performance</h3><p>Fast and smooth.</p></div>
+</div>
+</section>
+
+<footer id="contact">© 2026 SmartPhone X</footer>
+</body>
+</html>
