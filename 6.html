@@ -3,111 +3,64 @@
 <head>
 <title>Calculator</title>
 <style>
-body{
-background:#e8f0fe;
-font-family:Arial;
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
-}
-.calculator{
-background:#222;
-padding:20px;
-border-radius:15px;
-box-shadow:0 5px 20px #555;
-}
-h2{
-color:white;
-text-align:center;
-}
-input{
-width:240px;
-height:50px;
-font-size:20px;
-text-align:right;
-margin-bottom:10px;
-border-radius:8px;
-border:0;
-padding:5px;
-}
-button{
-width:55px;
-height:50px;
-margin:3px;
-font-size:20px;
-border:0;
-border-radius:8px;
-cursor:pointer;
-}
-button:hover{background:#bbb}
-.op{
-background:#ff9800;
-color:white;
-}
-.clear{
-background:#f44336;
-color:white;
-}
-.equal{
-background:#4caf50;
-color:white;
-}
+body{background:#e6efff;text-align:center;font-family:Arial;margin-top:100px}
+.box{background:#222;padding:20px;width:240px;margin:auto;border-radius:15px}
+h2{color:white}
+input{width:95%;height:45px;text-align:right;font-size:22px}
+button{width:52px;height:45px;margin:3px;font-size:18px;border:0;border-radius:6px}
+.op{background:orange;color:white}
+.c{background:red;color:white}
+.eq{background:green;color:white}
 </style>
 </head>
 <body>
-<div class="calculator">
+
+<div class="box">
 <h2>Calculator</h2>
-<input id="display" value="0" readonly><br>
-<button class="clear" onclick="clr()">C</button>
-<button onclick="del()">⌫</button>
-<button class="op" onclick="add('%')">%</button>
-<button class="op" onclick="add('/')">÷</button><br>
-<button onclick="add('7')">7</button>
-<button onclick="add('8')">8</button>
-<button onclick="add('9')">9</button>
-<button class="op" onclick="add('*')">×</button><br>
-<button onclick="add('4')">4</button>
-<button onclick="add('5')">5</button>
-<button onclick="add('6')">6</button>
-<button class="op" onclick="add('-')">−</button><br>
-<button onclick="add('1')">1</button>
-<button onclick="add('2')">2</button>
-<button onclick="add('3')">3</button>
-<button class="op" onclick="add('+')">+</button><br>
-<button onclick="add('0')">0</button>
-<button onclick="add('.')">.</button>
-<button class="equal" onclick="cal()">=</button>
+<input id="d" value="0" readonly><br><br>
+<div id="keys"></div>
 </div>
+
 <script>
-let d=document.getElementById("display");
-function add(x){
-if(d.value.includes("Cannot")) d.value="";
-if(d.value=="0" && x!=".") d.value="";
-d.value+=x;
-}
-function cal(){
+let d=document.getElementById("d");
+let keys=["C","⌫","%","÷","7","8","9","×","4","5","6","-","1","2","3","+","0",".","="];
+
+keys.forEach(k=>{
+let b=document.createElement("button");
+b.innerText=k;
+b.className=["÷","×","-","+","%"].includes(k)?"op":k=="C"?"c":k=="="?"eq":"";
+
+b.onclick=()=>{
+if(k=="C") d.value="0";
+else if(k=="⌫") d.value=d.value.slice(0,-1)||"0";
+else if(k=="="){
 try{
-if(d.value.includes("/0"))
-throw "Cannot divide by zero!";
-d.value=eval(d.value);
-}catch(e){
-d.value=e;
+let exp=d.value.replace(/×/g,"*").replace(/÷/g,"/");
+let r=Function("return "+exp)();
+if(!Number.isFinite(r)) throw "Error";
+d.value=r;
+}catch(e){d.value="Error";}
 }
+else if(k=="%") d.value=Number(d.value)/100;
+else if(d.value=="Error") d.value=k;
+else if(d.value=="0" && k!=".") d.value=k;
+else d.value+=k;
+};
+document.getElementById("keys").appendChild(b);
+});
+
+// Keyboard support
+document.addEventListener("keydown",e=>{
+if("0123456789.+-*/".includes(e.key)){
+let k=e.key.replace("*","×").replace("/","÷");
+let b=[...document.querySelectorAll("button")].find(x=>x.innerText==k);
+if(b)b.click();
 }
-function clr(){
-d.value=" ";
-}
-function del() {
-if (d.value === "Cannot divide by zero!") {
-d.value = "0";
-} else {
-d.value = d.value.slice(0, -1);
-if (d.value === "") {
-d.value = "0";
-}
-}
-}
+else if(e.key=="Enter") document.querySelector(".eq").click();
+else if(e.key=="Escape") document.querySelector(".c").click();
+else if(e.key=="Backspace") document.querySelectorAll("button")[1].click();
+});
 </script>
+
 </body>
 </html>
